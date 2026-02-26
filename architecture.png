@@ -1,0 +1,155 @@
+
+# Project Architecture
+
+## 1. Project Overview
+
+This project implements an end-to-end **data pipeline for nutritional quality analysis**, starting from web scraping and ending with model training, evaluation, and reporting.
+
+The pipeline follows a modular and reproducible structure, separating data ingestion, processing, modeling, and reporting.
+
+
+## 2. High-Level Architecture
+
+**Flow:**
+
+Web Scraping → Data Storage → Data Processing → Modeling → Insights & Reporting
+
+```
+Data Sources (Web)
+        ↓
+01_web_scraping.ipynb
+        ↓
+02_saving_data_into_db.ipynb
+        ↓
+04_data_preprocessing_feature_engineering.ipynb
+        ↓
+05_modelling_evaluation.ipynb
+        ↓
+models/best_model.joblib
+        ↓
+Insights / Reports / Dashboard
+```
+
+## 3. Directory Structure Explanation
+
+```
+WEB_SCRAPING_AND_DATA_PROCESSING_PROJECT/
+│
+├── data/
+│   └── Raw and processed datasets
+│
+├── Insights/
+│   └── Analytical outputs and conclusions
+│
+├── models/
+│   └── best_model.joblib
+│
+├── reports/
+│   ├── figures/
+│   └── Final-Project-Report.pdf
+│
+├── venv/
+│   └── Python virtual environment
+│
+├── notebooks & scripts
+│   ├── 01_web_scraping.ipynb
+│   ├── 02_saving_data_into_db.ipynb
+│   ├── 03_data_visualization.py
+│   ├── 04_data_preprocessing_feature_engineering.ipynb
+│   └── 05_modelling_evaluation.ipynb
+│
+├── architecture.png
+├── architecture.md
+├── requirements.txt
+├── Final_Presentation.pdf
+├── Nutritional_quality_analysis_dashboard.pbix
+└── website_registration.xlsx
+```
+
+## 4. Component Details
+
+### 4.1 Data Ingestion
+
+**File:** `01_web_scraping.ipynb`
+
+* Scrapes nutritional data from registered websites
+* Handles HTML parsing and data extraction
+* Outputs raw structured data
+
+### 4.2 Data Storage
+
+**File:** `02_saving_data_into_db.ipynb`
+
+* Stores scraped data into a database or structured files
+* Ensures persistence and reusability
+
+### 4.3 Data Visualization
+
+**File:** `03_data_visualization.py`
+
+* Performs exploratory data analysis (EDA)
+* Generates plots and figures for reporting
+
+### 4.4 Data Preprocessing & Feature Engineering
+
+**File:** `04_data_preprocessing_feature_engineering.ipynb`
+
+* Cleans missing and inconsistent data
+* Encodes categorical features
+* Scales numerical features
+* Prepares final modeling dataset
+
+### 4.5 Modeling & Evaluation
+
+**File:** `05_modelling_evaluation.ipynb`
+
+* Trains multiple machine learning models
+* Evaluates performance using relevant metrics
+* Selects best-performing model
+
+**Output:** `models/best_model.joblib`
+
+### 4.6 Reporting & Insights
+
+* `reports/Final-Project-Report.pdf`
+* `Final_Presentation.pdf`
+* Power BI dashboard (`.pbix`)
+
+
+## 5. Model Persistence
+
+* Models are saved using **Joblib** for efficient serialization
+* Suitable for large NumPy-based models (e.g., scikit-learn)
+
+```python
+import joblib
+joblib.dump(model, 'models/best_model.joblib')
+```
+
+## 6. Environment & Dependencies
+
+* Python virtual environment located in `venv/`
+* Dependencies listed in `requirements.txt`
+
+## 7. Reproducibility
+
+To reproduce the project:
+
+1. Create and activate virtual environment
+2. Install dependencies from `requirements.txt`
+3. Run notebooks in sequential order (01 → 05)
+4. Access reports and dashboards for insights
+
+
+## 8. Future Improvements
+
+* Automate pipeline using Airflow or Prefect
+* Add unit tests for data validation
+* Deploy model as an API (FastAPI)
+* Integrate real-time data updates
+
+
+## 9. Architecture Diagram
+
+Refer to `architecture.png` for a visual representation of the system architecture.
+
